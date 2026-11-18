@@ -21,7 +21,7 @@ model_seird_tti <- function(parameters, input){
               sigma = parameters[2],
               delta = parameters[3],
               gammaR = parameters[4],
-              gammaD = parameters[5],
+              gammaRI = parameters[5],
               theta = parameters[6],
               eta = parameters[7])
 

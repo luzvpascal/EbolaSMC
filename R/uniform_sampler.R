@@ -8,5 +8,5 @@
 #' @import stats
 
 uniform_sampler <- function(args){
-  stats::runif(args$n_params, args$lower,args$upper)
+  stats::runif(args$n_params, min = args$lower,  max = args$upper)
 } #uniform distribution

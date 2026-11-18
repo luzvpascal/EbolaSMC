@@ -27,7 +27,8 @@ SMCfeatures(
   a_like = 0.3,
   c = 0.01,
   p_acc_min = 1e-04,
-  n_cores = 1L
+  n_cores = 1L,
+  prior_samples = NA
 )
 }
 \arguments{
@@ -74,6 +75,8 @@ SMCfeatures(
 \item{p_acc_min}{minimum acceptable acceptance rate in the MCMC interations before exit. Default 0.0001}
 
 \item{n_cores}{Number of cores desired to be used for sampling. Default set to 1 core (sequential sampling).}
+
+\item{prior_samples}{a matrix of priorly sampled parameters}
 
 \item{prior_sampler}{sampling function that generates random vectors from the joint prior distribution. Default \link[SMCfeatures]{uniform_sampler}.}
 }

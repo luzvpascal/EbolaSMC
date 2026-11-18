@@ -12,7 +12,8 @@ SMC_combined(
   a_like,
   c,
   p_acc_min,
-  n_cores
+  n_cores,
+  prior_samples
 )
 }
 \arguments{
@@ -31,6 +32,8 @@ SMC_combined(
 \item{p_acc_min}{minimum acceptable acceptance rate in the MCMC interations before exit. Default 0.0001}
 
 \item{n_cores}{Number of cores desired to be used for sampling. Default set to 1 core (sequential sampling).}
+
+\item{prior_samples}{a matrix of priorly sampled parameters}
 
 \item{discrepancy_final}{target discrepancy threshold. Default 0. If zero, p_acc_min is used to determine stopping criteria.}
 }

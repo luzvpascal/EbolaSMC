@@ -21,7 +21,7 @@ names_parameters <- function(model_type){
                    "sigma",
                    "delta",
                    "gammaR",
-                   "gammaD",
+                   "gammaRI",
                    "theta",
                    "eta"
                    )
@@ -94,9 +94,28 @@ names_parameters <- function(model_type){
                    "eta"
     )
 
+    names_tti_contacts <- c(
+      "beta_hat" ,  # transmission probability per contact
+      "c",  # average contact rate (contacts per person per day)
+      "sigma"    ,  # progression rate from exposed to infectious (1/incubation period)
+      "delta"    ,  # case fatality ratio among non-hospitalised infectious individuals
+      "gamma"    ,  # recovery/death rate for undetected infectious individuals
+      "gammaD"   ,  # removal rate of detected infectious individuals not hospitalised
+      "gammaH"   ,  # hospitalisation rate of detected infectious individuals
+      "gammaRH"  ,  # recovery/death rate among hospitalised individuals
+      "gammaT"   ,  # testing/tracing detection rate
+      "theta"    , # probability an undetected infectious individual is identified through testing
+      "phi"      , # probability a detected infectious individual is hospitalised
+      "chi"      , # contact tracing efficacy (probability traced infectious contacts are detected)
+      "deltaH"   , # case fatality ratio among hospitalised individuals
+      "k"        , # average number of contacts added to the tracing list per detected case
+      "omega"   # rate of leaving the contact list (e.g. 1/21 for 21-day follow-up)
+    )
   return(list(names=names,
               names_vax=names_vax,
-              names_tti=names_tti))
+              names_tti=names_tti,
+              names_tti_contacts=names_tti_contacts))
+
   } else if (model_type=="SEIHFRD"){
     names <- c("beta",
                "betaH",

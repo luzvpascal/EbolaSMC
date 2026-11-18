@@ -10,6 +10,7 @@
 #' @param c tuning parameter for choosing the number of MCMC iterations in move step. Default 0.01
 #' @param p_acc_min minimum acceptable acceptance rate in the MCMC interations before exit. Default 0.0001
 #' @param n_cores Number of cores desired to be used for sampling. Default set to 1 core (sequential sampling).
+#' @param prior_samples a matrix of priorly sampled parameters
 #' @return list: sims=number of simulations
 #' part_vals=parameter values
 #' part_s=discrepancy value
@@ -26,7 +27,8 @@ SMC_combined <- function(args,
                          a_like,
                          c,
                          p_acc_min,
-                         n_cores){
+                         n_cores,
+                         prior_samples){
 
   ESS <- a_like*n_particles # target effective sample size based on retaining a_like% of particles
 
@@ -39,10 +41,14 @@ SMC_combined <- function(args,
   cl <- parallel::makeCluster(n_cores)
   doParallel::registerDoParallel(cl)
   #sample priors
-  param_vals <- foreach::foreach(i = 1:n_particles, .combine="rbind") %dopar% {
-    args$sampler(args)
+  if (is.na(prior_samples[1])){
+    param_vals <- foreach::foreach(i = 1:n_particles, .combine="rbind") %dopar% {
+      args$sampler(args)
+    }
+    param_vals <- unname(param_vals)
+  } else {
+    param_vals <- prior_samples
   }
-  param_vals <- unname(param_vals)
 
   #simulate model for the likelihood
   param_sims <- foreach::foreach(i = 1:n_particles) %dopar% {
@@ -193,8 +199,8 @@ SMC_combined <- function(args,
                                                                   acc_counter[i],
                                                                   newgamma)
                                      }
-    parallel::stopCluster(cl)#stop cluster
-    rm(cl)
+    # parallel::stopCluster(cl)#stop cluster
+    # rm(cl)
 
     ## check dimensions here####
     param_vals_transformed <- matrix(unlist(lapply(mcmc_outcome, `[[`, 1)),
@@ -213,8 +219,8 @@ SMC_combined <- function(args,
     mcmc_iters <- floor(log(c)/log(1-acc_rate)+1) #predict how many mcmc steps are needed to get approx unchanged paricles c#
 
     #do the remaining MCMC iterations####
-    cl <- parallel::makeCluster(n_cores)
-    doParallel::registerDoParallel(cl)
+    # cl <- parallel::makeCluster(n_cores)
+    # doParallel::registerDoParallel(cl)
 
     mcmc_outcome <- foreach::foreach(i=1:n_particles,
                                      .packages =c('EbolaSMC')) %dopar% {

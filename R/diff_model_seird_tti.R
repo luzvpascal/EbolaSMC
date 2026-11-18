@@ -26,11 +26,11 @@ diff_model_seird_tti <- function(t, state, pars){
     dDu <- (1-theta)*delta*gammaR*Iu
 
     #detectable
-    dId <- theta*eta*Iu - gammaD*Id
+    dId <- theta*eta*Iu - gammaRI*Id
 
-    dRd <- (1-delta)*gammaD * Id
+    dRd <- (1-delta)*gammaRI * Id
 
-    dDd <- delta*gammaD*Id
+    dDd <- delta*gammaRI*Id
 
     #total detectable
     dIdtot <- theta*eta*Iu

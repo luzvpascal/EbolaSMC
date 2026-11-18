@@ -24,6 +24,7 @@
 #' @param c tuning parameter for choosing the number of MCMC iterations in move step. Default 0.01
 #' @param p_acc_min minimum acceptable acceptance rate in the MCMC interations before exit. Default 0.0001
 #' @param n_cores Number of cores desired to be used for sampling. Default set to 1 core (sequential sampling).
+#' @param prior_samples a matrix of priorly sampled parameters
 #' @return vector of transformed parameters
 #' @export
 SMCfeatures <- function(upper,
@@ -48,7 +49,8 @@ SMCfeatures <- function(upper,
                         a_like=0.3,
                         c=0.01,
                         p_acc_min=0.0001,
-                        n_cores = 1L){
+                        n_cores = 1L,
+                        prior_samples=NA){
 
   if (n_cores == 1L){
     print("The code will run on 1 cluster only (sequential).")
@@ -100,23 +102,16 @@ SMCfeatures <- function(upper,
   }
   args$discrepancy_final <- discrepancy_final
 
-  # args$n_particles <- n_particles
-  # args$mcmc_trials <- mcmc_trials
-  # args$a_disc <- a_disc
-  # args$a_like <- a_like
-  # args$c <- c
-  # args$p_acc_min <- p_acc_min
-  # args$n_cores <- n_cores
-
   ### RUN SMC ####
   outputs <- EbolaSMC::SMC_combined(args,
-                                       n_particles,
-                                       mcmc_trials,
-                                       a_disc,
-                                       a_like,
-                                       c,
-                                       p_acc_min,
-                                       n_cores)
+                                    n_particles,
+                                    mcmc_trials,
+                                    a_disc,
+                                    a_like,
+                                    c,
+                                    p_acc_min,
+                                    n_cores,
+                                    prior_samples)
 
   return(outputs)
 }
