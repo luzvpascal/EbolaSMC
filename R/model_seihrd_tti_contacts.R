@@ -26,12 +26,7 @@ model_seihrd_tti_contacts <- function(parameters, input){
     omega    = parameters[15]  # rate of leaving the contact list (e.g. 1/21 for 21-day follow-up)
   )
 
-  names <- c(
-    "Su","Eu","Iu","Ru","Du",
-    "Sc","Ec","Ic","Rc","Dc",
-    "NCiSu",
-    "Id","H","RH","DH"
-  )
+  names <- names_states("SEIHRD")$names_tti_contacts
 
   initial_state <-
     parameters[(length(params)+1):
@@ -40,14 +35,17 @@ model_seihrd_tti_contacts <- function(parameters, input){
   names(initial_state) <- names
 
   # cumulative detected infectious
-  initial_state["Idtot"] <-
-    initial_state["Id"] +
-    initial_state["H"] +
-    initial_state["Rc"] +
-    initial_state["Dc"] +
-    initial_state["RH"] +
-    initial_state["DH"]
-  #
+  initial_state["Idtot"] <-0
+    # initial_state["Id"] +
+    # # initial_state["Idc"] +
+    # initial_state["H"] +
+    # initial_state["Rc"] +
+    # initial_state["Dc"] +
+    # initial_state["RH"] +
+    # initial_state["DH"]
+
+  # initial_state["Idctot"] <- 0
+
   # contacts
   initial_state["Contacts"] <-
     initial_state["Sc"] +
@@ -57,7 +55,8 @@ model_seihrd_tti_contacts <- function(parameters, input){
   output <- deSolve::ode(
     y     = initial_state,
     times = input,
-    func  = EbolaSMC::diff_model_seihrd_tti_contacts,
+    func  = diff_model_seihrd_tti_contacts,
+    # func  = EbolaSMC::diff_model_seihrd_tti_contacts,
     parms = params
   )
 

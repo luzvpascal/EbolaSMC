@@ -46,12 +46,18 @@ names_states <- function(model_type){
     names_tti_contacts <- c("Su","Eu","Iu","Ru","Du",
                           "Sc","Ec","Ic","Rc","Dc",
                           "NCiSu",
-                          "Id","H","RH","DH")
+                          "Id",
+                          # "Idc",
+                          "H","RH","DH")
 
     all_names_tti_contacts <- c("Su","Eu","Iu","Ru","Du",
                           "Sc","Ec","Ic","Rc","Dc",
                           "NCiSu",
-                          "Id","H","RH","DH","Idtot","Contacts")
+                          "Id",
+                          # "Idc",
+                          "H","RH","DH","Idtot",
+                          # "Idctot",
+                          "Contacts")
 
 
 

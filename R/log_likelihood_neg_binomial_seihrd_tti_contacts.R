@@ -36,6 +36,7 @@ log_likelihood_neg_binomial_seihrd_tti_contacts <- function (parameters, simulat
   y_data$delta_RH <- pmax(1e-6,diff(simulation$y_data$RH)/diff_time)
   y_data$delta_DH <- pmax(1e-6,diff(simulation$y_data$DH)/diff_time)
   y_data$delta_Idtot <- pmax(1e-6,diff(simulation$y_data$Idtot)/diff_time)
+  # y_data$delta_Idctot <- pmax(1e-6,diff(simulation$y_data$Idctot)/diff_time)
 
 
   # Negative binomial incident: H ####
@@ -68,6 +69,7 @@ log_likelihood_neg_binomial_seihrd_tti_contacts <- function (parameters, simulat
   if (args$include_data_constraints) {
     ## NEG BIN ####
     log_likelihood_neg_bin <- c()
+    # names_negbin <- c("delta_Du","delta_RH","delta_DH","delta_Idtot","delta_Idctot")
     names_negbin <- c("delta_Du","delta_RH","delta_DH","delta_Idtot")
     selected_sp_negbin <- which(names_negbin %in% names_obs_neg_bin)
     for (id in seq_along(selected_sp_negbin)){
