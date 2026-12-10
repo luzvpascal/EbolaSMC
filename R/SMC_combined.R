@@ -111,6 +111,12 @@ SMC_combined <- function(args,
 
     # weight according to new discrepancy threshold -- set weights for
     # particles with discrepancy above threshold to 0
+    NA_index <- which(is.na(param_loglike))
+    if (length(NA_index)>0){
+      print(paste0("Number of NAs indexes: ",length(NA_index)))
+      param_loglike[NA_index] = -Inf
+      param_w[NA_index] = 0
+    }
     param_loglike_weighted_by_discrepancy_threshold <- param_loglike
     param_loglike_weighted_by_discrepancy_threshold[param_disc>dist_next] = -Inf
 
@@ -121,9 +127,9 @@ SMC_combined <- function(args,
     #UPDATE LIKELIHOOD AND REWEIGHT ###################################
     #check effective sample size (ESS) for final posterior (when gamma_t=1)
     ess_posterior <- EbolaSMC::calc_ess(1,
-                                           gamma_t,
-                                           param_w_weighted_by_discrepancy_threshold,
-                                           param_loglike_weighted_by_discrepancy_threshold)
+                                         gamma_t,
+                                         param_w_weighted_by_discrepancy_threshold,
+                                         param_loglike_weighted_by_discrepancy_threshold)
     #if ESS at posterior is acceptable (above the minimum amount ESS)
     if (ess_posterior > ESS){
       newgamma <- 1 #sample the posterior

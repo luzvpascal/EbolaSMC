@@ -25,19 +25,25 @@ names_parameters <- function(model_type){
                    "theta",
                    "eta"
                    )
-    # names_tti <- c("beta_hat",
-    #                "c",
-    #                "sigma",
-    #                "delta",
-    #                "gammaR",
-    #                "gammaD",
-    #                "theta",
-    #                "eta"
-    #                )
+
+    names_tti_contacts <- c('beta_hat',
+                            'c',
+                            'sigma',
+                            'delta',
+                            'gamma',
+                            'gammaD',
+                            'gammaT',
+                            'theta',
+                            'chi',
+                            'k',
+                            'omega',
+                            "eta"
+                            )
 
   return(list(names=names,
               names_vax=names_vax,
-              names_tti=names_tti))
+              names_tti=names_tti,
+              names_tti_contacts=names_tti_contacts))
   } else if (model_type=="SEIFRD"){
     names <- c("beta",
                "betaFu",
@@ -94,27 +100,64 @@ names_parameters <- function(model_type){
                    "eta"
     )
 
-    names_tti_contacts <- c(
-      "beta_hat" ,  # transmission probability per contact
-      "c",  # average contact rate (contacts per person per day)
-      "sigma"    ,  # progression rate from exposed to infectious (1/incubation period)
-      "delta"    ,  # case fatality ratio among non-hospitalised infectious individuals
-      "gamma"    ,  # recovery/death rate for undetected infectious individuals
-      "gammaD"   ,  # removal rate of detected infectious individuals not hospitalised
-      "gammaH"   ,  # hospitalisation rate of detected infectious individuals
-      "gammaRH"  ,  # recovery/death rate among hospitalised individuals
-      "gammaT"   ,  # testing/tracing detection rate
-      "theta"    , # probability an undetected infectious individual is identified through testing
-      "phi"      , # probability a detected infectious individual is hospitalised
-      "chi"      , # contact tracing efficacy (probability traced infectious contacts are detected)
-      "deltaH"   , # case fatality ratio among hospitalised individuals
-      "k"        , # average number of contacts added to the tracing list per detected case
-      "omega"   # rate of leaving the contact list (e.g. 1/21 for 21-day follow-up)
-    )
+    names_tti_contacts <- c('beta_hat',
+                            'c',
+                            "betaH",
+
+                            'sigma',
+                            'delta',
+
+                            'gamma',
+                            'gammaD',
+
+                            'gammaH',
+                            'gammaRH',
+
+                            'gammaT',
+                            'theta',
+
+                            'phi',
+                            'chi',
+
+                            'deltaH',
+                            'k',
+                            'omega',
+                            'eta')
+
+
+    names_tti_contacts_suspects <- c( "beta_hat",
+                                      "c",
+                                      "betaH",
+                                      "sigma",
+                                      "delta",
+                                      "gamma",
+                                      "gammaD",
+                                      "gammaT",
+                                      "theta",
+                                      # "Max_test",
+                                      "chi",
+                                      "k",
+                                      "omega",
+                                      "eta",
+                                      # "m",
+                                      # "Trac",
+                                      # "m_list",
+                                      # "Lister",
+                                      "phi",
+                                      "gammaH",
+                                      "deltaH",
+                                      "gammaRH",
+                                      # "beds",
+                                      "alert"
+                                      # ,
+                                      # "q"
+                                    )
+
   return(list(names=names,
               names_vax=names_vax,
               names_tti=names_tti,
-              names_tti_contacts=names_tti_contacts))
+              names_tti_contacts=names_tti_contacts,
+              names_tti_contacts_suspects=names_tti_contacts_suspects))
 
   } else if (model_type=="SEIHFRD"){
     names <- c("beta",

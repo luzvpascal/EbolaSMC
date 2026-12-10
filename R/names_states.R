@@ -18,11 +18,28 @@ names_states <- function(model_type){
                         "Id","Rd","Dd",
                         "Idtot","Dtot")
 
+
+    names_tti_contacts <- c("Su", "Eu", "Iu", "Ru", "Du",
+                            "Sc", "Ec", "Ic", "Rc", "Dc",
+                            "Id", "NCiSu")
+
+    all_names_tti_contacts <- c("Su", "Eu", "Iu", "Ru", "Du",
+                                "Sc", "Ec", "Ic", "Rc", "Dc",
+                                "Id",
+                                "NCiSu",
+                                "Idtot",
+                                "Contacts")
+
     return(list(names=names,
                 all_names=all_names,
                 names_vax=names_vax,
+
                 names_tti=names_tti,
-                all_names_tti=all_names_tti))
+                all_names_tti=all_names_tti,
+
+                names_tti_contacts=names_tti_contacts,
+                all_names_tti_contacts=all_names_tti_contacts
+    ))
   } else if (model_type=="SEIFRD"){
     names <- c("S","E","I","Fu","R","D")
     all_names <- c("S","E","I","Fu","R","D","Itot","Dinst")
@@ -45,20 +62,42 @@ names_states <- function(model_type){
 
     names_tti_contacts <- c("Su","Eu","Iu","Ru","Du",
                           "Sc","Ec","Ic","Rc","Dc",
-                          "NCiSu",
                           "Id",
                           # "Idc",
-                          "H","RH","DH")
+                          "H","RH","DH",
+                          "NCiSu"
+                          )
 
     all_names_tti_contacts <- c("Su","Eu","Iu","Ru","Du",
                           "Sc","Ec","Ic","Rc","Dc",
-                          "NCiSu",
                           "Id",
                           # "Idc",
                           "H","RH","DH","Idtot",
+                          "NCiSu",
                           # "Idctot",
                           "Contacts")
 
+    names_tti_contacts_suspects <- c(
+                        "Su","Eu","Iu","Ru","Du",
+                        "Sc","Ec","Ic","Rc","Dc",
+                        "IT","RT","DT",
+                        "H","HS","HSN","RH","DH",
+                        # "Suspect","ST",
+                        "NCiSu"
+    )
+
+    all_names_tti_contacts_suspects <- c(
+                        "Su","Eu","Iu","Ru","Du",
+                        "Sc","Ec","Ic","Rc","Dc",
+                        "IT","RT","DT",
+                        "H","HS","HSN","RH","DH",
+                        # "Suspect","ST",
+                        "NCiSu",
+                        "ITtot",
+                        "Contacts",
+                        "Hsuspect",
+                        "Htot"
+                        )
 
 
     return(list(names=names,
@@ -69,7 +108,10 @@ names_states <- function(model_type){
                 all_names_tti=all_names_tti,
 
                 names_tti_contacts=names_tti_contacts,
-                all_names_tti_contacts=all_names_tti_contacts
+                all_names_tti_contacts=all_names_tti_contacts,
+
+                names_tti_contacts_suspects=names_tti_contacts_suspects,
+                all_names_tti_contacts_suspects=all_names_tti_contacts_suspects
                 ))
 
   } else if (model_type=="SEIHFRD"){

@@ -7,27 +7,13 @@
 #' @export
 model_seihrd_tti_contacts <- function(parameters, input){
 
-  # Parameters
-  params <- c(
-    beta_hat = parameters[1],  # transmission probability per contact
-    c        = parameters[2],  # average contact rate (contacts per person per day)
-    sigma    = parameters[3],  # progression rate from exposed to infectious (1/incubation period)
-    delta    = parameters[4],  # case fatality ratio among non-hospitalised infectious individuals
-    gamma    = parameters[5],  # recovery/death rate for undetected infectious individuals
-    gammaD   = parameters[6],  # removal rate of detected infectious individuals not hospitalised
-    gammaH   = parameters[7],  # hospitalisation rate of detected infectious individuals
-    gammaRH  = parameters[8],  # recovery/death rate among hospitalised individuals
-    gammaT   = parameters[9],  # testing/tracing detection rate
-    theta    = parameters[10], # probability an undetected infectious individual is identified through testing
-    phi      = parameters[11], # probability a detected infectious individual is hospitalised
-    chi      = parameters[12], # contact tracing efficacy (probability traced infectious contacts are detected)
-    deltaH   = parameters[13], # case fatality ratio among hospitalised individuals
-    k        = parameters[14], # average number of contacts added to the tracing list per detected case
-    omega    = parameters[15]  # rate of leaving the contact list (e.g. 1/21 for 21-day follow-up)
-  )
+  #define params
+  names_params <- names_parameters("SEIHRD")$names_tti_contacts
+  params <- parameters[seq(length(names_params))]
+  names(params) <- names_params
 
+  #define states
   names <- names_states("SEIHRD")$names_tti_contacts
-
   initial_state <-
     parameters[(length(params)+1):
                  (length(params)+length(names))]

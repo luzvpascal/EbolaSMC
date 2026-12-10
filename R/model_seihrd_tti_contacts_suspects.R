@@ -1,0 +1,54 @@
+#' @title Differential model for SEIRD with testing
+#' @description
+#' Differential model for SEIRD
+#' @param parameters a vector of parameters. Here parameters must be input in this order beta,sigma,gamma,S0, E0, I0, R0, D0, sigma_likelihood_S0, sigma_likelihood_E0,sigma_likelihood_I0,sigma_likelihood_R0,sigma_likelihood_D0
+#' @param input a vector of inputs (time).
+#' @return a data.frame with SEIRD projection over time giving by input
+#' @export
+model_seihrd_tti_contacts_suspects <- function(parameters, input){
+
+  #define params
+  names_params <- names_parameters("SEIHRD")$names_tti_contacts_suspects
+  params <- parameters[seq(length(names_params))]
+  names(params) <- names_params
+
+  #define states
+  names <- names_states("SEIHRD")$names_tti_contacts_suspects
+  initial_state <-
+    parameters[(length(params)+1):
+                 (length(params)+length(names))]
+
+  names(initial_state) <- names
+
+  # cumulative detected infectious
+  initial_state["ITtot"] <-0
+
+  # contacts
+  initial_state["Contacts"] <-
+    initial_state["Sc"] +
+    initial_state["Ec"] +
+    initial_state["Ic"]
+
+  # suspect in hospital
+  initial_state["Hsuspect"] <-
+    initial_state["HS"] +
+    initial_state["HSN"]
+
+  # total in hospital
+  initial_state["Htot"] <-
+    initial_state["H"] +
+    initial_state["HS"] +
+    initial_state["HSN"]
+
+  output <- deSolve::ode(
+    y     = initial_state,
+    times = input,
+    func  = diff_model_seihrd_tti_contacts_suspects,
+    parms = params
+  )
+
+  output <- as.data.frame(output)
+  output <- output[, -1]
+
+  return(output)
+}
