@@ -83,21 +83,27 @@ names_parameters <- function(model_type){
                    "deltaV",
                    "deltaHV")
 
-    names_tti <- c("beta",
-                   "betaH",
-                   "sigma",
-                   "phi",
-                   "gammaH",
+    names_tti <- c("beta", #transimission community
+                   "betaH", #transimission hospital
+                   "sigma", #incubation time
+                   "gamma", #removal community
+                   "delta", #CFR community
 
-                   "delta",
-                   "deltaH",
+                   #CT
+                   "gammaTest",#detection
+                   "gammaD",#death/recovery
+                   "gammaTransfer",#transfer
 
-                   "gammaR",
-                   "gammaRI",
-                   "gammaRH",
+                   #hospital
+                   "gammaH",#from the community
+                   "alert", #non cas arrival
+                   "gammaDischarge", #non cas discharge
+                   "gammaTH",#detection in the hospital
 
-                   "theta",
-                   "eta"
+                   "deltaH",#CFR hospital
+
+                   "gammaRH" #removed hospital
+
     )
 
     names_tti_contacts <- c('beta_hat',

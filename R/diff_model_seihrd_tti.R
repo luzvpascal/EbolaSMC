@@ -10,40 +10,66 @@
 diff_model_seihrd_tti <- function(t, state, pars){
   with(as.list(c(state, pars)), {
 
-    N <- Su + Eu + Iu + Ru + Du + Id + Rc + Dc + H + RH + DH
+    N <- Su + Eu + Iu + Ru + Du +
+         Id + Rc + Dc +
+         H + HS + HSN + RH + DH
 
 
-    # dSu <- - beta_hat*c*Su*(Iu+Id)/N
-    dSu <- - beta*Su*(Iu+Id)/N - betaH*H*Su/N
+    #parameters
+    lambda <- beta*(Iu)/N + betaH*(H+HS+Id)/N
 
-    # dEu <- beta_hat*c*Su*(Iu+Id)/N - sigma*Eu
-    dEu <- beta*Su*(Iu+Id)/N + betaH*H*Su/N - sigma*Eu
+    mu <- alert*(Iu+H+HS+Id)/N
 
-    dIu <- sigma*Eu - (1-theta)*gammaR*Iu - theta*eta*Iu
+    #---------------------
+    # Undetected
+    #---------------------
 
-    dRu <- (1-theta)*(1-delta)*gammaR*Iu
+    dSu <- - lambda*Su - mu*Su + gammaDischarge*HSN
 
-    dDu <- (1-theta)*delta*gammaR*Iu #we have data about
+    dEu <- lambda*Su - sigma*Eu
+
+    dIu <- sigma*Eu - gamma*Iu - gammaTest*Iu - gammaH*Iu
+
+    dRu <- (1-delta)*gamma*Iu
+
+    dDu <- delta*gamma*Iu #we have data about
 
 
-    #detected
-    dId <- theta*eta*Iu - phi*gammaH*Id - (1-phi)*delta*gammaDI*Id - (1-phi)*(1-delta)*gammaRI*Id
+    #---------------------
+    # transfered to CT
+    #---------------------
+    dId <- gammaTest*Iu - gammaTransfer*Id - gammaD*Id
 
-    #doesnt go to the hospital and dies or recovers in the community
-    dRc <- (1-phi)*(1-delta)*gammaRI*Id #no data
+    #doesnt go to the CTE and dies or recovers in the CT
+    dRc <- (1-delta)*gammaD*Id #no data
 
-    dDc <- (1-phi)*delta*gammaDI*Id #no data
+    dDc <- delta*gammaD*Id #no data
 
-    #hospital
-    dH <- phi*gammaH*Id - (deltaH*gammaDH + (1-deltaH)*gammaRH)*H
+
+    #---------------------
+    # hospital
+    #---------------------
+
+    dHSN <- mu*Su - gammaDischarge*HSN
+
+    dHS <- gammaH*Iu - gammaTH*HS
+
+    dH <- gammaTransfer*Id + gammaTH*HS - gammaRH*H
 
     dRH <- (1-deltaH)*gammaRH*H #we have data
 
-    dDH <- deltaH*gammaDH*H #we have data
-
+    dDH <- deltaH*gammaRH*H #we have data
 
     #total detected alive
-    dIdtot <- theta*eta*Iu
+    dIdtot <- gammaTH*HS + gammaTest*Iu
+
+    dCTEarrivals <-  mu*Su + gammaH*Iu + gammaTransfer*Id
+
+    dCTEdischargeNC <- gammaDischarge*HSN
+
+    dHsuspects <- dHSN + dHS
+
+    dHtot <- dHSN + dHS + dH
 
     return(list(c(dSu,
                   dEu,
@@ -57,40 +83,21 @@ diff_model_seihrd_tti <- function(t, state, pars){
                   dDc,
 
                   dH,
+                  dHS,
+                  dHSN,
+
                   dRH,
                   dDH,
 
-                  dIdtot
+                  dIdtot,
+
+                  dCTEarrivals,
+
+                  dCTEdischargeNC,
+
+                  dHsuspects,
+
+                  dHtot
                   )))
-
-    #with contact tracing
-    # N <- Su + Eu + Iu + Ru + Du + Sd + Ed + Id + Rd + Dd
-    #
-    #
-    # dSu <- - beta_hat*c*Su*Iu/N - beta_hat*(1-epsilon)*c*Su*Id/N - eta*theta*chi*NCiSu + kappa*Sd
-    #
-    # dEu <- beta_hat*c*Su*Iu/N + beta_hat*(1-epsilon)*c*Su*Id/N + beta_hat*(1-epsilon)*c*Sd*Iu/N + beta_hat*(1-epsilon)**2*c*Sd*Id/N - sigma*Eu - eta*theta*chi*Eu
-    #
-    # dIu <- sigma*Eu - gamma*Iu - theta*Iu - eta*theta*chi*Iu
-    #
-    # dRu <- (1-delta)*gamma*Iu
-    #
-    # dDu <- delta*gamma*Iu
-    #
-    #
-    # dSd <- eta*theta*chi*NCiSu - kappa*Sd - beta_hat*(1-epsilon)*c*Sd*Iu/N - beta_hat*(1-epsilon)**2*c*Sd*Id/N
-    #
-    # dEd <- eta*theta*chi*Eu - sigma*Ed
-    #
-    # dId <- sigma*Ed + theta*Iu + eta*theta*chi*Iu - gamma*Id
-    #
-    # dRd <- (1-delta)*gamma * Id
-    #
-    # dDd <- delta*gamma*Id
-    #
-    # #aux var
-    # dNCiSu <- (1-beta_hat)*c*Iu*Su/N + (1-beta_hat)*(1-epsilon)*c*Id*Su/N - beta_hat*c*Iu*NCiSu/N - beta_hat*(1-epsilon)*c*Id*NCiSu/N - (gamma+eta*chi*theta)*NCiSu
-
-    # return(list(c(dSu, dEu, dIu, dRu, dDu, dSd, dEd, dId, dRd, dDd,dNCiSu)))
   })
 }

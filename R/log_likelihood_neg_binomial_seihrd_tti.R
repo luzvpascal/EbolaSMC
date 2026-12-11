@@ -31,12 +31,19 @@ log_likelihood_neg_binomial_seihrd_tti <- function (parameters, simulation, args
 
 
   #compute delta_Du, delta_RH, delta_DH, delta_Idtot
-  diff_time <- diff(args$input_data)
-  y_data <- data.frame(delta_Du=pmax(1e-6,diff(simulation$y_data$Du)/diff_time))
-  y_data$delta_RH <- pmax(1e-6,diff(simulation$y_data$RH)/diff_time)
-  y_data$delta_DH <- pmax(1e-6,diff(simulation$y_data$DH)/diff_time)
-  y_data$delta_Idtot <- pmax(1e-6,diff(simulation$y_data$Idtot)/diff_time)
+  names_vars_fitting <- forstringr::str_extract_part(names_obs_neg_bin,
+                                         before = FALSE, pattern = "delta_")
 
+  diff_time <- diff(args$input_data)
+  y_data <- simulation$y_data
+  y_data <- y_data |>
+    dplyr::reframe(
+      dplyr::across(
+        dplyr::all_of(names_vars_fitting),
+        ~ diff(.x)/diff_time,
+        .names = "delta_{.col}"
+      )
+    )
 
   # Negative binomial incident: H ####
   parms_rep_rate_incident <- parameters[length(names_pars)+#9 parameters
@@ -53,8 +60,8 @@ log_likelihood_neg_binomial_seihrd_tti <- function (parameters, simulation, args
 
 
   #get incident data: H
-  y_data_incident <- data.frame(simulation$y_data$H)
-
+  y_data_incident  <- simulation$y_data
+  y_data_incident <- y_data_incident |> dplyr::select(all_of(names_obs_neg_bin_incident))
 
   # Gaussian ####
   sigma_log_likelihood <- parameters[seq_along(names_obs_gaussian)+#each species has its own measurement noise
@@ -67,37 +74,29 @@ log_likelihood_neg_binomial_seihrd_tti <- function (parameters, simulation, args
   if (args$include_data_constraints) {
     ## NEG BIN ####
     log_likelihood_neg_bin <- c()
-    names_negbin <- c("delta_Du","delta_RH","delta_DH","delta_Idtot")
-    selected_sp_negbin <- which(names_negbin %in% names_obs_neg_bin)
-    for (id in seq_along(selected_sp_negbin)){
-      sp <- selected_sp_negbin[id]
+    for (id in seq_along(names_obs_neg_bin)){
       indexes_not_NA <- which(!is.na(args$output_data$neg_bin[,id]))
 
       log_likelihood_neg_bin[id] <- sum(dnbinom(round(args$output_data$neg_bin[indexes_not_NA,id]),
                                                 size=parms_dispersion[id],
-                                                mu=parms_rep_rate[id]*y_data[indexes_not_NA,sp],
+                                                mu=parms_rep_rate[id]*y_data[indexes_not_NA,id],
                                                 log = TRUE))
     }
     ## NEG BIN ####
     log_likelihood_neg_bin_incident <- c()
-    names_negbin_incident <- c("H")
-    selected_sp_negbin_incident <- which(names_negbin_incident %in% names_obs_neg_bin_incident)
-    for (id in seq_along(selected_sp_negbin_incident)){
-      sp <- selected_sp_negbin_incident[id]
+    for (id in seq_along(names_obs_neg_bin_incident)){
       indexes_not_NA <- which(!is.na(args$output_data$neg_bin_incident[,id]))
 
       log_likelihood_neg_bin_incident[id] <- sum(dnbinom(round(args$output_data$neg_bin_incident[indexes_not_NA,id]),
                                                          size=parms_dispersion_incident[id],
-                                                         mu=parms_rep_rate_incident[id]*y_data_incident[indexes_not_NA,sp],
+                                                         mu=parms_rep_rate_incident[id]*y_data_incident[indexes_not_NA,id],
                                                          log = TRUE))
     }
 
     ## GAUSSIAN ####
     log_likelihood_gaussian <- c()
-    selected_sp_gaussian <- which(all_names %in% names_obs_gaussian)
-    for (id in seq_along(selected_sp_gaussian)){
-      sp <- selected_sp_gaussian[id]
-      log_likelihood_gaussian[id] <- sum(dnorm(simulation$y_data[,sp],
+    for (id in seq_along(names_obs_gaussian)){
+      log_likelihood_gaussian[id] <- sum(dnorm(simulation$y_data[,id],
                                                mean=args$output_data$gaussian[,id],
                                                sd = sigma_log_likelihood[id],
                                                log=TRUE))

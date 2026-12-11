@@ -8,56 +8,12 @@
 
 model_seihrd_tti <- function(parameters, input){
 
-  beta <- parameters[1] #transmission rate from infected
-  betaH <- parameters[2] #transmission rate from funerals
+  #define params
+  names_params <- names_parameters("SEIHRD")$names_tti
+  params <- parameters[seq(length(names_params))]
+  names(params) <- names_params
 
-  sigma <- parameters[3] # 1/incubation time
-
-  phi <- parameters[4] #probability of going to the hospital
-
-  gammaH <- parameters[5] #rate of hospital admissions
-
-  #parameters with D compartement
-  delta <- parameters[6] #case fatality ratio
-  deltaH <- parameters[7] #case fatality ratio in hospital
-
-
-  gammaR <- parameters[8] #recovery rate if undetected
-
-  gammaDI <- parameters[9] #death rate if detected and not in hospital
-  gammaRI <- gammaDI #recovery rate if detected and not in hospital
-
-  gammaDH <- parameters[10] #death rate if detected and in hospital
-  gammaRH <- gammaDH #recovery rate if detected and in hospital
-
-
-  theta = parameters[11]
-  eta = parameters[12]
-
-  # Initial state
-  params <- c(beta=beta,
-              betaH=betaH,
-
-              sigma=sigma,
-
-              phi=phi,
-
-              gammaH=gammaH,
-
-              delta=delta,
-              deltaH=deltaH,
-
-              gammaR=gammaR,
-              gammaDI=gammaDI,
-              gammaRI=gammaRI,
-
-              gammaDH=gammaDH,
-              gammaRH=gammaRH,
-
-              theta = theta,
-              eta = eta
-  )
-
+  #define states
   names <- names_states("SEIHRD")$names_tti
   pars_names <- names_parameters("SEIHRD")$names_tti
 
@@ -65,12 +21,20 @@ model_seihrd_tti <- function(parameters, input){
   names(initial_state) <- names
 
 
-  initial_state[length(names)+1] = initial_state["Id"]+initial_state["Rc"]+initial_state["Dc"]+initial_state["H"]+initial_state["RH"]+initial_state["DH"]
-  names(initial_state)[length(names)+1] <- "Idtot"
+  #initial conditions
+  initial_state["Idtot"] = initial_state["Id"]+initial_state["Rc"]+initial_state["Dc"]+initial_state["H"]+initial_state["RH"]+initial_state["DH"]
+
+  initial_state["CTEarrivals"] = 0
+
+  initial_state["CTEdischargeNC"] = 0
+
+  initial_state["Hsuspects"] = initial_state["HS"]+initial_state["HSN"]
+
+  initial_state["Htot"] = initial_state["Hsuspects"] + initial_state["H"]
 
   # Solve
   output <- deSolve::ode(y = initial_state, times = input,
-                         func = EbolaSMC::diff_model_seihrd_tti,
+                         func = diff_model_seihrd_tti,
                          parms = params)
 
   output <- as.data.frame(output)

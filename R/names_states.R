@@ -50,16 +50,24 @@ names_states <- function(model_type){
                 names_vax=names_vax))
   } else if (model_type=="SEIHRD"){
     names <- c("S", "E", "I", "H", "R", "RH", "D", "DH")
-    all_names <- c("S", "E", "I", "H", "R", "RH", "D", "DH", "Itot", "Dtot")
+    all_names <- c(names, "Itot", "Dtot")
+
     names_vax <- c("V", "EV","IV", "HV")
 
+    #with detection in CT
     names_tti <- c("Su","Eu","Iu","Ru","Du",
-                   "Id","Rc","Dc","H","RH","DH")
+                   "Id","Rc","Dc",
+                   "H","HS","HSN","RH","DH")
 
-    all_names_tti <- c("Su","Eu","Iu","Ru","Du",
-                       "Id","Rc","Dc","H","RH","DH",
-                       "Idtot")
+    all_names_tti <- c(names_tti,
+                       "Idtot",
+                       "CTEarrivals",
+                       "CTEdischargeNC",
+                       "Hsuspects",
+                       "Htot"
+                       )
 
+    #with detection and contact tracing
     names_tti_contacts <- c("Su","Eu","Iu","Ru","Du",
                           "Sc","Ec","Ic","Rc","Dc",
                           "Id",
