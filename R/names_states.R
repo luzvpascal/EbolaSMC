@@ -56,7 +56,7 @@ names_states <- function(model_type){
 
     #with detection in CT
     names_tti <- c("Su","Eu","Iu","Ru","Du",
-                   "Id","Rc","Dc",
+                   "Id","Rd","Dd",
                    "H","HS","HSN","RH","DH")
 
     all_names_tti <- c(names_tti,
@@ -68,22 +68,24 @@ names_states <- function(model_type){
                        )
 
     #with detection and contact tracing
-    names_tti_contacts <- c("Su","Eu","Iu","Ru","Du",
-                          "Sc","Ec","Ic","Rc","Dc",
-                          "Id",
-                          # "Idc",
-                          "H","RH","DH",
-                          "NCiSu"
-                          )
+    names_tti_contacts <-c("Su","Eu","Iu","Ru","Du",
+                           "Id","Rd","Dd",
+                           "Sc","Ec","Ic","Rc", "Dc",
+                           "H","HS","HSN","RH","DH",
+                           "NCiSu")
 
-    all_names_tti_contacts <- c("Su","Eu","Iu","Ru","Du",
-                          "Sc","Ec","Ic","Rc","Dc",
-                          "Id",
-                          # "Idc",
-                          "H","RH","DH","Idtot",
-                          "NCiSu",
-                          # "Idctot",
-                          "Contacts")
+    all_names_tti_contacts <- c(names_tti_contacts,
+                                "Idtot",
+                                "Dcommunity",
+                                "ComDetect",
+
+                                "CTEarrivals",
+                                "CTEdischargeNC",
+
+                                "Hsuspects",
+                                "Htot",
+
+                                "Contacts")
 
     names_tti_contacts_suspects <- c(
                         "Su","Eu","Iu","Ru","Du",

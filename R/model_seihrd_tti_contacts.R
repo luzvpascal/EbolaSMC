@@ -21,16 +21,19 @@ model_seihrd_tti_contacts <- function(parameters, input){
   names(initial_state) <- names
 
   # cumulative detected infectious
-  initial_state["Idtot"] <-0
-    # initial_state["Id"] +
-    # # initial_state["Idc"] +
-    # initial_state["H"] +
-    # initial_state["Rc"] +
-    # initial_state["Dc"] +
-    # initial_state["RH"] +
-    # initial_state["DH"]
+  initial_state["Idtot"] <- initial_state["Id"]+initial_state["Rd"]+initial_state["Dd"]+initial_state["H"]+initial_state["RH"]+initial_state["DH"]
 
-  # initial_state["Idctot"] <- 0
+  initial_state["Dcommunity"] <- initial_state["Du"] + initial_state["Dc"]
+
+  initial_state["ComDetect"] <-0
+
+  initial_state["CTEarrivals"] <- 0
+
+  initial_state["CTEdischargeNC"] <- 0
+
+  initial_state["Hsuspects"] <- initial_state["HS"]+initial_state["HSN"]
+
+  initial_state["Htot"] <- initial_state["Hsuspects"] + initial_state["H"]
 
   # contacts
   initial_state["Contacts"] <-

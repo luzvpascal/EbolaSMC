@@ -11,7 +11,7 @@ diff_model_seihrd_tti <- function(t, state, pars){
   with(as.list(c(state, pars)), {
 
     N <- Su + Eu + Iu + Ru + Du +
-         Id + Rc + Dc +
+         Id + Rd + Dd +
          H + HS + HSN + RH + DH
 
 
@@ -41,9 +41,9 @@ diff_model_seihrd_tti <- function(t, state, pars){
     dId <- gammaTest*Iu - gammaTransfer*Id - gammaD*Id
 
     #doesnt go to the CTE and dies or recovers in the CT
-    dRc <- (1-delta)*gammaD*Id #no data
+    dRd <- (1-delta)*gammaD*Id #no data
 
-    dDc <- delta*gammaD*Id #no data
+    dDd <- delta*gammaD*Id #no data
 
 
     #---------------------
@@ -79,8 +79,8 @@ diff_model_seihrd_tti <- function(t, state, pars){
 
                   dId,
 
-                  dRc,
-                  dDc,
+                  dRd,
+                  dDd,
 
                   dH,
                   dHS,

@@ -106,29 +106,38 @@ names_parameters <- function(model_type){
 
     )
 
-    names_tti_contacts <- c('beta_hat',
-                            'c',
-                            "betaH",
+    names_tti_contacts <- c("beta_hat",
+                            "c", #transmission community
+                            "betaH", #transmission hospital
+                            "epsilon",#reduced transmission for and from contact list
 
-                            'sigma',
-                            'delta',
+                            "sigma", #incubation time
+                            "gamma", #removal community
+                            "delta", #CFR community
 
-                            'gamma',
-                            'gammaD',
+                            #CT
+                            "gammaTest",#detection
+                            "gammaTestC",#detection
+                            "gammaD",#death/recovery
+                            "gammaTransfer",#transfer
 
-                            'gammaH',
-                            'gammaRH',
+                            #hospital
+                            "gammaH",#from the community
+                            "gammaHC",#from the community
+                            "alert", #non cas arrival
+                            "gammaDischarge", #non cas discharge
+                            "gammaTH",#detection in the hospital
 
-                            'gammaT',
-                            'theta',
+                            "deltaH",#CFR hospital
 
-                            'phi',
-                            'chi',
+                            "gammaRH", #removed hospital
 
-                            'deltaH',
-                            'k',
-                            'omega',
-                            'eta')
+                            #contact tracing
+                            "eta", #contact tracing rate
+                            "omega" #max incubation period
+
+
+    )
 
 
     names_tti_contacts_suspects <- c( "beta_hat",

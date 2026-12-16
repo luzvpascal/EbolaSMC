@@ -22,7 +22,7 @@ model_seihrd_tti <- function(parameters, input){
 
 
   #initial conditions
-  initial_state["Idtot"] = initial_state["Id"]+initial_state["Rc"]+initial_state["Dc"]+initial_state["H"]+initial_state["RH"]+initial_state["DH"]
+  initial_state["Idtot"] = initial_state["Id"]+initial_state["Rd"]+initial_state["Dd"]+initial_state["H"]+initial_state["RH"]+initial_state["DH"]
 
   initial_state["CTEarrivals"] = 0
 

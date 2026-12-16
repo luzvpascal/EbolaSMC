@@ -1,4 +1,4 @@
-#' @title Differential model for SEIRD with contact tracing, testing and isolation
+#' @title Differential model for SEHIRD with contact tracing, testing and isolation
 #' @description
 #' Differential model for SEIHR
 #' @param t time of prediction
@@ -7,103 +7,152 @@
 #' @return a list object with dS, dE, dI, dR, dD
 #' @export
 #'
-
 diff_model_seihrd_tti_contacts <- function(t, state, pars){
-
   with(as.list(c(state, pars)), {
 
-    N <- Su+Eu+Iu+Ru+Du+
-      Sc+Ec+Ic+Rc+Dc+
-      Id+
-      H + RH +DH
+    N <- Su + Eu + Iu + Ru + Du +
+      Id + Rd + Dd +
+      Sc + Ec + Ic + Rc + Dc +
+      H + HS + HSN + RH + DH
 
-    # force of infection
-    lambda <- beta_hat*c*(Iu + Ic/2+ Id/2)/N
-    lambda_bis <- (1-beta_hat)*c*(Iu+ Ic/2+ Id/2)/N
+    #---------------------
+    # parameters
+    #---------------------
+    #transmission
+    lambda <- beta_hat*c*(Iu + (1-epsilon)*Ic)/N + betaH*(H+HS+Id)/N
 
-    lambdaH <- betaH*H/N
+    lambda_bis <- (1-beta_hat)*c*(Iu + (1-epsilon)*Ic)/N
 
-    # f <- (k)*(theta*gammaT*Iu)/c*gamma
-    # f <- (eta*k)*(theta*gammaT*Iu + chi*gammaT*Ic/2)/N
+    #going to CTE from Su
+    mu <- alert*(Iu + Id + Ic + H + HS)/N
 
-    f <- eta*theta*gammaT
+    #contact tracing
+    New_cases <- Id
+    # New_cases <- gammaTest*Iu + gammaTestC*Ic + gammaTH*HS
+    f <- eta
+    # f <- eta*New_cases/N
+
+    #---------------------
+    # Undetected
+    #---------------------
+
+    dSu <- - lambda*Su - mu*Su - f*NCiSu + gammaDischarge*HSN + omega*Sc #discharged from contact list
+
+    dEu <- lambda*Su + #from Su
+      lambda*(1-epsilon)*Sc - #from Sc
+      sigma*Eu - #to Iu
+      f*Eu#contact traced
+
+    dIu <- sigma*Eu - gamma*Iu - gammaTest*Iu - gammaH*Iu - f*Iu
+
+    dRu <- (1-delta)*gamma*Iu
+
+    dDu <- delta*gamma*Iu #we have data about
+
+    #---------------------
+    # transfered to CT
+    #---------------------
+    dId <- gammaTest*Iu + gammaTestC*Ic - gammaTransfer*Id - gammaD*Id
+
+    #doesnt go to the CTE and dies or recovers in the CT
+    dRd <- (1-delta)*gammaD*Id #no data
+
+    dDd <- delta*gammaD*Id #no data
+
     # -----------------------
-    # unobserved
+    # contacts isolated
     # -----------------------
 
-    dSu <- -lambda*Su - lambdaH*Su - f*NCiSu + omega*Sc
-
-    dEu <- lambda*Su + lambdaH*Su - sigma*Eu - f*Eu + lambda/2*Sc
-
-    dIu <- sigma*Eu - (1-theta)*(gamma + f)*Iu - theta*gammaT*Iu
-
-    dRu <- (1-theta)*(1-delta)*gamma*Iu
-
-    dDu <- (1-theta)*delta*gamma*Iu
-
-
-    # ---------------------------------------
-    # contacts isolated (not really isolated)
-    # ---------------------------------------
-
-    dSc <- f*NCiSu - omega*Sc - lambda/2*Sc
+    dSc <- f*NCiSu - omega*Sc - mu*Sc - lambda*(1-epsilon)*Sc
 
     dEc <- f*Eu - sigma*Ec
 
-    dIc <- sigma*Ec + (1-theta)*f*Iu  - (1-chi)*gammaD*Ic - chi*gammaT*Ic
+    dIc <- sigma*Ec +
+      f*Iu - #contact traced
+      gammaHC*Ic - #hospitalized
+      gammaTestC*Ic - #transit centre
+      gamma*Ic #recovers or dies
 
-    dRc <- (1-chi)*(1-delta)*gammaD*Ic + (1-delta)*gammaD*Id
+    dRc <- (1-delta)*gamma*Ic
 
-    dDc <- (1-chi)*delta*gammaD*Ic + delta*gammaD*Id
+    dDc <- delta*gamma*Ic
 
-    # -----------------------
-    # cases detected
-    # -----------------------
+    #---------------------
+    # hospital CTE
+    #---------------------
 
-    dId <- theta*gammaT*Iu + chi*gammaT*Ic - (1-phi)*gammaD*Id - phi*gammaH*Id
+    dHSN <- mu*Su + mu*Sc - gammaDischarge*HSN
 
-    # -----------------------
-    # Hospital
-    # -----------------------
+    dHS <- gammaH*Iu + gammaHC*Ic - gammaTH*HS
 
-    dH <- phi*gammaH*Id - gammaRH*H
+    dH <- gammaTransfer*Id + gammaTH*HS - gammaRH*H
 
     dRH <- (1-deltaH)*gammaRH*H #we have data
 
     dDH <- deltaH*gammaRH*H #we have data
 
-
     # -----------------------
     # auxiliary variables
     # -----------------------
 
-    dNCiSu <- lambda_bis*Su - lambda*NCiSu - gamma*NCiSu - f*NCiSu
+    dNCiSu <- lambda_bis*Su - lambda*NCiSu - gamma*NCiSu - f*NCiSu - mu*NCiSu
 
-    # dNCiRu <- c*Iu*Ru/N + gamma*Iu - gamma*NCiRu - f*NCiRu
 
     # -----------------------
-    # New vars
+    # Total variables
     # -----------------------
-    # dIdtot <- chi*gammaT*Ic
-    dIdtot <- theta*gammaT*Iu + chi*gammaT*Ic
+    #total detected alive
+    dIdtot <- gammaTH*HS + gammaTest*Iu + gammaTestC*Ic
 
-    dContacts <- dSc + dEc + dIc # + dRc
+    dDcommunity <- dDu + dDc
 
+    dComDetect <- gammaTestC*Ic + delta*gamma*Ic + dDu + dDc
 
-    return(
-      list(
-        c(
-          dSu, dEu, dIu, dRu, dDu,
-          dSc, dEc, dIc, dRc, dDc,
-          dId,
-          dH, dRH, dDH,
-          dNCiSu,
-          # dNCiRu,
-          dIdtot,
-          dContacts
-        )
-      )
-    )
+    dCTEarrivals <-  mu*Su + gammaH*Iu + gammaTransfer*Id
 
+    dCTEdischargeNC <- gammaDischarge*HSN
+
+    dHsuspects <- dHSN + dHS
+
+    dHtot <- dHSN + dHS + dH
+
+    dContacts <- dSc + dEc + dIc
+
+    return(list(c(dSu,
+                  dEu,
+                  dIu,
+                  dRu,
+                  dDu,
+
+                  dId,
+                  dRd,
+                  dDd,
+
+                  dSc,
+                  dEc,
+                  dIc,
+                  dRc,
+                  dDc,
+
+                  dH,
+                  dHS,
+                  dHSN,
+                  dRH,
+                  dDH,
+
+                  dNCiSu,
+
+                  dIdtot,
+                  dDcommunity,
+                  dComDetect,
+
+                  dCTEarrivals,
+                  dCTEdischargeNC,
+
+                  dHsuspects,
+                  dHtot,
+
+                  dContacts
+    )))
   })
 }
