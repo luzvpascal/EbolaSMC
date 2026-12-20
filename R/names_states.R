@@ -87,27 +87,9 @@ names_states <- function(model_type){
 
                                 "Contacts")
 
-    names_tti_contacts_suspects <- c(
-                        "Su","Eu","Iu","Ru","Du",
-                        "Sc","Ec","Ic","Rc","Dc",
-                        "IT","RT","DT",
-                        "H","HS","HSN","RH","DH",
-                        # "Suspect","ST",
-                        "NCiSu"
-    )
+    names_tti_contacts_suspects <- names_tti_contacts
 
-    all_names_tti_contacts_suspects <- c(
-                        "Su","Eu","Iu","Ru","Du",
-                        "Sc","Ec","Ic","Rc","Dc",
-                        "IT","RT","DT",
-                        "H","HS","HSN","RH","DH",
-                        # "Suspect","ST",
-                        "NCiSu",
-                        "ITtot",
-                        "Contacts",
-                        "Hsuspect",
-                        "Htot"
-                        )
+    all_names_tti_contacts_suspects <- all_names_tti_contacts
 
 
     return(list(names=names,

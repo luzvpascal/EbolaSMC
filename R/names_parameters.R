@@ -140,33 +140,41 @@ names_parameters <- function(model_type){
     )
 
 
-    names_tti_contacts_suspects <- c( "beta_hat",
-                                      "c",
-                                      "betaH",
-                                      "sigma",
-                                      "delta",
-                                      "gamma",
-                                      "gammaD",
-                                      "gammaT",
-                                      "theta",
-                                      # "Max_test",
-                                      "chi",
-                                      "k",
-                                      "omega",
-                                      "eta",
-                                      # "m",
-                                      # "Trac",
-                                      # "m_list",
-                                      # "Lister",
-                                      "phi",
-                                      "gammaH",
-                                      "deltaH",
-                                      "gammaRH",
-                                      # "beds",
-                                      "alert"
-                                      # ,
-                                      # "q"
-                                    )
+    names_tti_contacts_suspects <- c("beta_hat",
+                                     "c", #transmission community
+                                     "betaH", #transmission hospital
+                                     "epsilon",#reduced transmission for and from contact list
+
+                                     "sigma", #incubation time
+                                     "gamma", #removal community
+                                     "delta", #CFR community
+
+                                     #CT
+                                     "gammaTest",#detection
+                                     "theta", #proportion going to the CT
+                                     "gammaTestC",#detection
+                                     "thetaC", #proportion going to the CT from contacts
+                                     "gammaD",#death/recovery
+                                     "gammaTransfer",#transfer
+
+                                     #hospital
+                                     "gammaH",#from the community
+                                     "phi", #proportion going to the hospital
+                                     "gammaHC",#from the community
+                                     "phiC", #proportion going to the hospital from Contacts
+                                     "alert", #non cas arrival
+                                     "gammaDischarge", #non cas discharge
+                                     "gammaTH",#detection in the hospital
+
+                                     "deltaH",#CFR hospital
+
+                                     "gammaRH", #removed hospital
+
+                                     #contact tracing
+                                     "eta", #contact tracing rate
+                                     "psi", #proportion of the population traced
+                                     "omega" #max incubation period
+                                     )
 
   return(list(names=names,
               names_vax=names_vax,

@@ -36,6 +36,11 @@ log_likelihood_neg_binomial_seihrd_tti_contacts <- function (parameters, simulat
 
   diff_time <- diff(args$input_data)
   y_data <- simulation$y_data
+
+  if (length(which(y_data<0))>0){
+    return(-Inf)
+  }
+
   y_data <- y_data |>
     dplyr::reframe(
       dplyr::across(

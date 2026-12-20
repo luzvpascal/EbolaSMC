@@ -101,14 +101,14 @@ diff_model_seihrd_tti_contacts <- function(t, state, pars){
     # -----------------------
     # Total variables
     # -----------------------
-    #total detected alive
-    dIdtot <- gammaTH*HS + gammaTest*Iu + gammaTestC*Ic
 
-    dDcommunity <- dDu + dDc
+    dIdtot <- gammaTH*HS + gammaTest*Iu + gammaTestC*Ic #total detected alive
 
-    dComDetect <- gammaTestC*Ic + delta*gamma*Ic + dDu + dDc
+    dDcommunity <- dDu + dDc #deaths in the community
 
-    dCTEarrivals <-  mu*Su + gammaH*Iu + gammaTransfer*Id
+    dComDetect <- gammaTestC*Ic + dDc #new cases detected from the contact list
+
+    dCTEarrivals <-  mu*Su + gammaH*Iu + gammaHC*Ic + gammaTransfer*Id
 
     dCTEdischargeNC <- gammaDischarge*HSN
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/diff_model_seihrd_tti_contacts_suspects.R
 \name{diff_model_seihrd_tti_contacts_suspects}
 \alias{diff_model_seihrd_tti_contacts_suspects}
-\title{Differential model for SEIRD with contact tracing, testing and isolation}
+\title{Differential model for SEHIRD with contact tracing, testing and isolation}
 \usage{
 diff_model_seihrd_tti_contacts_suspects(t, state, pars)
 }
