@@ -59,6 +59,14 @@ names_states <- function(model_type){
                    "Id","Rd","Dd",
                    "H","HS","HSN","RH","DH")
 
+    names_tti_vax <- c("Sv","Ev","Iv","Rv","Dv",
+                       "Idv","Rdv","Ddv",
+                       "Hv","HSv","HSNv","RHv","DHv",
+                       "Sv2","Ev2","Iv2","Rv2","Dv2",
+                       "Idv2","Rdv2","Ddv2",
+                       "Hv2","HSv2","HSNv2","RHv2","DHv2")
+
+
     all_names_tti <- c(names_tti,
                        "Idtot",
                        "CTEarrivals",
@@ -66,6 +74,15 @@ names_states <- function(model_type){
                        "Hsuspects",
                        "Htot"
                        )
+
+    all_names_tti_vax <- c(names_tti,
+                           names_tti_vax,
+                           "Idtot",
+                           "CTEarrivals",
+                           "CTEdischargeNC",
+                           "Hsuspects",
+                           "Htot"
+                           )
 
     #with detection and contact tracing
     names_tti_contacts <-c("Su","Eu","Iu","Ru","Du",
@@ -97,7 +114,9 @@ names_states <- function(model_type){
                 names_vax=names_vax,
 
                 names_tti=names_tti,
+                names_tti_vax=names_tti_vax,
                 all_names_tti=all_names_tti,
+                all_names_tti_vax=all_names_tti_vax,
 
                 names_tti_contacts=names_tti_contacts,
                 all_names_tti_contacts=all_names_tti_contacts,

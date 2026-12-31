@@ -106,6 +106,12 @@ names_parameters <- function(model_type){
 
     )
 
+    names_tti_vax <- c(names_tti,
+                       "gammaV",
+                       "epsilon_i",
+                       "gammaV2",
+                       "epsilon_i2")
+
     names_tti_contacts <- c("beta_hat",
                             "c", #transmission community
                             "betaH", #transmission hospital
@@ -179,6 +185,7 @@ names_parameters <- function(model_type){
   return(list(names=names,
               names_vax=names_vax,
               names_tti=names_tti,
+              names_tti_vax=names_tti_vax,
               names_tti_contacts=names_tti_contacts,
               names_tti_contacts_suspects=names_tti_contacts_suspects))
 
